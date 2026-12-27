@@ -16,8 +16,8 @@ MakeScriptKeyCommand:
     folder; nobody but the account, and on Windows SYSTEM and
     Administrators, has any right to it, owns it or can swap the
     folder; it refuses, and never repairs, when that isn't so, can't be
-    set or can't be read, and when the place is synced, roams or can't
-    be told to be local; replacing a key doesn't end the old one, and
+    set or can't be read, and when the place is synced, roams or isn't
+    on a fixed list of local disks; replacing a key doesn't end the old one, and
     no command deletes a key
   why: >
     a file is as good as the credential store against everyone but the
@@ -28,18 +28,26 @@ MakeScriptKeyCommand:
     - the conditions for script keys
   date: 2026-12-27
 ScriptKey:
-  origin: specialist
-  specialist: security
-  decision: >
-    keep it: a new token for every call, 60 seconds unless the script
-    asks for up to 300, with ES256 and only iss, aud, iat and exp
-  why: >
-    the token check takes exactly this, remembers no token IDs and
-    knows one key for the issuer, so more claims would do nothing
-  checked:
-    - spec/contracts/jwt-tenant-auth/api.d.ts (FixedCallerIssuer)
-    - spec/contracts/jwt-tenant-auth/api.d.ts (TokenCheck)
-  date: 2026-12-27
+  origin: own
+  title: A key's public half can be read again later
+  added: >
+    an opened key gives its public half. The rest is as security
+    decided it on 2026-12-27: a new token for every call, 60 seconds
+    unless the script asks for up to 300, with ES256 and only iss, aud,
+    iat and exp
+  gets: >
+    A one-line script, run by the key's own account on its machine,
+    shows the public half again. The setup can use a key it already has
+    without saving the printed line.
+  costs: >
+    One more small thing to build. Nothing secret is shown, because the
+    public half can't sign anything.
+  alternative:
+    text: The public half is shown once, when the key is made.
+    gets: Nothing extra to build.
+    costs: >
+      A line lost before it is in a service's settings means making the
+      key again. Later, you can copy it from the settings.
 openScriptKey:
   origin: specialist
   specialist: security
@@ -71,3 +79,14 @@ finding:key-name-can-be-a-windows-device-name:
     - spec/api.draft.d.ts (ScriptKeyName)
   date: 2026-12-27
   of: GrJ0MVRxecKNarzE
+finding:local-disk-test-unstated:
+  origin: specialist
+  specialist: security
+  decision: |
+    upheld; the contract names what counts as a local disk on each system, and refuses every other file system
+  why: |
+    only a fixed list can be checked, and refusing what isn't on it is the safer side; adding a type later breaks no caller
+  checked:
+    - spec/api.draft.d.ts (MakeScriptKeyCommand)
+  date: 2026-12-27
+  of: u6jQmYkujbs25xhO

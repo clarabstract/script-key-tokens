@@ -35,11 +35,11 @@
         "decided": {
           "value": "yes",
           "origin": "specialist",
-          "why": "The specialist reviewed the whole item and gave or kept its wording, including the command's name, exit codes and error form"
+          "why": "The specialist reviewed the whole item, the local disk list included, and gave or kept its wording"
         },
         "uncertainty": {
           "value": "low",
-          "why": "The behaviour was decided; the name, exit codes and output form are conventional and were kept"
+          "why": "What counts as a local disk is now listed for each system"
         },
         "impact": {
           "value": "high",
@@ -58,27 +58,27 @@
     "ScriptKey": {
       "factors": {
         "decided": {
-          "value": "yes",
-          "origin": "specialist",
-          "why": "The specialist reviewed the whole item and kept it, token contents and lifetimes included"
+          "value": "partly",
+          "origin": "own",
+          "why": "Security decided the signing; giving the public half from an opened key was added after, and only that is rated here"
         },
         "uncertainty": {
-          "value": "low",
-          "why": "Algorithm, claims and lifetime limits fit the token check's published rules"
+          "value": "medium",
+          "why": "No requirement asks for reading it back, and saving the printed line or copying it from settings is a real alternative"
         },
         "impact": {
-          "value": "high",
-          "why": "These tokens are credentials that a service accepts"
+          "value": "medium",
+          "why": "Adds to the public contract that another component may build on; adding it later would break no caller"
         },
         "leverage": {
-          "value": "low",
-          "why": "A specialist that decides alone covers the whole item"
+          "value": "high",
+          "why": "Decides what people and callers can do with an existing key, and the shape of a library API"
         }
       },
       "specialist": null,
-      "level": "skip",
+      "level": "review",
       "route": "reviewer",
-      "step": 1
+      "step": 3
     },
     "openScriptKey": {
       "factors": {
