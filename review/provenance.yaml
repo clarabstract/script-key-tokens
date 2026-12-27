@@ -76,7 +76,7 @@ finding:key-name-can-be-a-windows-device-name:
     upheld; the names stay allowed, and the build never names a file by the bare key name, and tests the device names. The contract says every name works on every system
   why: a private half could otherwise be written to the console
   checked:
-    - spec/api.draft.d.ts (ScriptKeyName)
+    - spec/api.d.ts (ScriptKeyName)
   date: 2026-12-27
   of: GrJ0MVRxecKNarzE
 finding:local-disk-test-unstated:
@@ -87,6 +87,6 @@ finding:local-disk-test-unstated:
   why: |
     only a fixed list can be checked, and refusing what isn't on it is the safer side; adding a type later breaks no caller
   checked:
-    - spec/api.draft.d.ts (MakeScriptKeyCommand)
+    - spec/api.d.ts (MakeScriptKeyCommand)
   date: 2026-12-27
   of: u6jQmYkujbs25xhO
