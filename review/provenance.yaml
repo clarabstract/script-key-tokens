@@ -1,0 +1,73 @@
+MadeScriptKey:
+  origin: specialist
+  specialist: security
+  decision: >
+    keep it: one line of JSON with the name and the public half as a
+    JWK of four members, nothing secret
+  why: it is the form the token check takes, and can't hold a private half
+  checked:
+    - spec/contracts/jwt-tenant-auth/api.d.ts (P256PublicKey)
+  date: 2026-12-27
+MakeScriptKeyCommand:
+  origin: specialist
+  specialist: security
+  decision: >
+    the private half is a file in a fixed folder in the account's home
+    folder; nobody but the account, and on Windows SYSTEM and
+    Administrators, has any right to it, owns it or can swap the
+    folder; it refuses, and never repairs, when that isn't so, can't be
+    set or can't be read, and when the place is synced, roams or can't
+    be told to be local; replacing a key doesn't end the old one, and
+    no command deletes a key
+  why: >
+    a file is as good as the credential store against everyone but the
+    account and an administrator, which are accepted risks; a key
+    others had rights to may have been read already
+  checked:
+    - framework-runtime:requirements.deploy.script-keys
+    - the conditions for script keys
+  date: 2026-12-27
+ScriptKey:
+  origin: specialist
+  specialist: security
+  decision: >
+    keep it: a new token for every call, 60 seconds unless the script
+    asks for up to 300, with ES256 and only iss, aud, iat and exp
+  why: >
+    the token check takes exactly this, remembers no token IDs and
+    knows one key for the issuer, so more claims would do nothing
+  checked:
+    - spec/contracts/jwt-tenant-auth/api.d.ts (FixedCallerIssuer)
+    - spec/contracts/jwt-tenant-auth/api.d.ts (TokenCheck)
+  date: 2026-12-27
+openScriptKey:
+  origin: specialist
+  specialist: security
+  decision: >
+    each time a key is opened, everything the command checks is checked
+    again; an opened key stays in memory and isn't checked again
+  why: >
+    a key mustn't open that the command would never have made, and
+    refusing to sign later doesn't take back a key that was exposed
+  checked:
+    - framework-runtime:requirements.deploy.script-keys
+    - the conditions for script keys
+  date: 2026-12-27
+ScriptKeyError:
+  origin: specialist
+  specialist: security
+  decision: every refusal has a code of its own; other faults give no key
+  why: each condition on where a key is kept needs a refusal both ways
+  checked:
+    - the conditions for script keys
+  date: 2026-12-27
+finding:key-name-can-be-a-windows-device-name:
+  origin: specialist
+  specialist: security
+  decision: |
+    upheld; the names stay allowed, and the build never names a file by the bare key name, and tests the device names. The contract says every name works on every system
+  why: a private half could otherwise be written to the console
+  checked:
+    - spec/api.draft.d.ts (ScriptKeyName)
+  date: 2026-12-27
+  of: GrJ0MVRxecKNarzE

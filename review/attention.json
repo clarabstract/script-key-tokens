@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "reviewer": "clara",
+  "skill": "spec-component",
+  "scope": "script-key-tokens",
+  "rated": "2026-12-27",
+  "items": {
+    "MadeScriptKey": {
+      "factors": {
+        "decided": {
+          "value": "yes",
+          "origin": "specialist",
+          "why": "The security specialist reviewed the whole item and kept it, output form included"
+        },
+        "uncertainty": {
+          "value": "low",
+          "why": "The public half has the same four members as the token check's published key type"
+        },
+        "impact": {
+          "value": "medium",
+          "why": "Other code reads this printed form, so changing it later affects callers"
+        },
+        "leverage": {
+          "value": "low",
+          "why": "A specialist that decides alone covers the whole item"
+        }
+      },
+      "specialist": null,
+      "level": "skip",
+      "route": "reviewer",
+      "step": 1
+    },
+    "MakeScriptKeyCommand": {
+      "factors": {
+        "decided": {
+          "value": "yes",
+          "origin": "specialist",
+          "why": "The specialist reviewed the whole item and gave or kept its wording, including the command's name, exit codes and error form"
+        },
+        "uncertainty": {
+          "value": "low",
+          "why": "The behaviour was decided; the name, exit codes and output form are conventional and were kept"
+        },
+        "impact": {
+          "value": "high",
+          "why": "A mistake in how the private half is kept could expose a credential"
+        },
+        "leverage": {
+          "value": "low",
+          "why": "A specialist that decides alone covers the whole item"
+        }
+      },
+      "specialist": null,
+      "level": "skip",
+      "route": "reviewer",
+      "step": 1
+    },
+    "ScriptKey": {
+      "factors": {
+        "decided": {
+          "value": "yes",
+          "origin": "specialist",
+          "why": "The specialist reviewed the whole item and kept it, token contents and lifetimes included"
+        },
+        "uncertainty": {
+          "value": "low",
+          "why": "Algorithm, claims and lifetime limits fit the token check's published rules"
+        },
+        "impact": {
+          "value": "high",
+          "why": "These tokens are credentials that a service accepts"
+        },
+        "leverage": {
+          "value": "low",
+          "why": "A specialist that decides alone covers the whole item"
+        }
+      },
+      "specialist": null,
+      "level": "skip",
+      "route": "reviewer",
+      "step": 1
+    },
+    "openScriptKey": {
+      "factors": {
+        "decided": {
+          "value": "yes",
+          "origin": "specialist",
+          "why": "The specialist reviewed the whole item, what is rechecked on each open and what an open key keeps doing"
+        },
+        "uncertainty": {
+          "value": "low",
+          "why": "Behaviour is stated plainly and matches the command's own checks"
+        },
+        "impact": {
+          "value": "high",
+          "why": "A wrong check here would let an exposed key be used"
+        },
+        "leverage": {
+          "value": "low",
+          "why": "A specialist that decides alone covers the whole item"
+        }
+      },
+      "specialist": null,
+      "level": "skip",
+      "route": "reviewer",
+      "step": 1
+    },
+    "ScriptKeyError": {
+      "factors": {
+        "decided": {
+          "value": "yes",
+          "origin": "specialist",
+          "why": "The specialist reviewed the whole item and its refusal codes"
+        },
+        "uncertainty": {
+          "value": "low",
+          "why": "The codes match those listed as coming from opening a key"
+        },
+        "impact": {
+          "value": "medium",
+          "why": "Scripts may branch on these codes"
+        },
+        "leverage": {
+          "value": "low",
+          "why": "A specialist that decides alone covers the whole item"
+        }
+      },
+      "specialist": null,
+      "level": "skip",
+      "route": "reviewer",
+      "step": 1
+    }
+  }
+}
