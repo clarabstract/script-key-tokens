@@ -1,0 +1,14 @@
+node_modules/
+.claude/settings.local.json
+
+# Copied in from the plan; not published
+spec/plan/
+spec/conventions/
+spec/contracts/
+
+# Review working files. The review records are committed.
+review/*
+!review/provenance.yaml
+!review/attention.json
+!review/ticks.yaml
+findings/
