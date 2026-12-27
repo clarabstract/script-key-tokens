@@ -1,0 +1,36 @@
+{
+  "name": "script-key-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Makes a key pair for a script that runs unattended, keeps the private half where only that account can read it, and signs short-lived tokens for one service with it",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "make-script-key": "dist/make-script-key.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "npm run build && npm run typecheck && node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "jose": "6.2.19"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "6.0.3"
+  }
+}
